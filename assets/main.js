@@ -69,31 +69,60 @@ toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expande
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
-/* ---------- hero bridge: a dot crosses, then follows the pointer ---------- */
+/* ---------- hero bridge: a car drives the deck and follows the pointer ---------- */
 const bridge = $(".bridge");
-const walker = $(".b-walker");
+const car = $(".car");
+const flip = $(".car-flip");
+const wheels = $$(".wheel", car);
+const MIN = 170, MAX = 1030; // ends of the road, in bridge units
 
-let wx = 150, target = 150, raf = 0;
-function step() {
-  wx += (target - wx) * 0.12;
-  walker.setAttribute("cx", wx.toFixed(1));
-  // little bounce while moving
-  const v = Math.min(Math.abs(target - wx), 30);
-  walker.setAttribute("cy", (140 - Math.abs(Math.sin(wx / 14)) * v * 0.25).toFixed(1));
-  raf = Math.abs(target - wx) > 0.3 ? requestAnimationFrame(step) : 0;
+let cx = MIN, dir = 1, spin = 0, aim = null, aimUntil = 0, running = false;
+function draw(dx) {
+  if (dx) dir = Math.sign(dx);
+  spin += dx * 14; // wheel turn per unit travelled
+  car.setAttribute("transform", `translate(${cx.toFixed(1)} 146)`);
+  flip.setAttribute("transform", dir < 0 ? "scale(-1.35 1.35)" : "scale(1.35)");
+  wheels.forEach((w, i) => w.setAttribute("transform", `translate(${i ? 11 : -10} -3) rotate(${(spin % 360).toFixed(0)})`));
 }
-function walkTo(x) { target = Math.max(156, Math.min(1044, x)); if (!raf) raf = requestAnimationFrame(step); }
+function drive() {
+  if (!running) return;
+  let dx;
+  if (aim !== null && performance.now() < aimUntil) {
+    dx = (aim - cx) * 0.08;
+    if (Math.abs(dx) < 0.05) dx = 0;
+  } else {
+    aim = null;
+    if (cx >= MAX) dir = -1; else if (cx <= MIN) dir = 1;
+    dx = dir * 1.6;
+  }
+  cx = Math.max(MIN, Math.min(MAX, cx + dx));
+  draw(dx);
+  requestAnimationFrame(drive);
+}
+function setRunning(on) {
+  if (on && !running) { running = true; requestAnimationFrame(drive); }
+  else if (!on) running = false;
+}
 
 if (!reduced) {
-  setTimeout(() => { bridge.classList.add("walking"); walkTo(1044); }, 2000);
+  draw(0);
+  setTimeout(() => {
+    bridge.classList.add("walking");
+    const carIO = new IntersectionObserver(([e]) => setRunning(e.isIntersecting));
+    carIO.observe(bridge);
+  }, 1900);
   $(".hero").addEventListener("pointermove", (e) => {
-    if (!bridge.classList.contains("walking")) return;
+    if (e.pointerType !== "mouse" || !bridge.classList.contains("walking")) return;
     const r = bridge.getBoundingClientRect();
-    walkTo(((e.clientX - r.left) / r.width) * 1200);
+    // screen x to bridge units, allowing for the phone crop
+    const scale = Math.max(r.width / 1200, r.height / 240);
+    const x = 600 + (e.clientX - (r.left + r.width / 2)) / scale;
+    aim = Math.max(MIN, Math.min(MAX, x));
+    aimUntil = performance.now() + 2500;
   });
 } else {
+  cx = 600; draw(0);
   bridge.classList.add("walking");
-  walker.setAttribute("cx", 1044);
 }
 
 /* ---------- service cards: glow follows the pointer ---------- */
