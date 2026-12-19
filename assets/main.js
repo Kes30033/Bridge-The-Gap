@@ -72,29 +72,28 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 /* ---------- hero bridge: a dot crosses, then follows the pointer ---------- */
 const bridge = $(".bridge");
 const walker = $(".b-walker");
-$$(".b-hangers path").forEach((p, i) => p.style.setProperty("--i", i < 5 ? 4 - i : i - 5));
 
-let wx = 0, target = 0, raf = 0;
+let wx = 150, target = 150, raf = 0;
 function step() {
   wx += (target - wx) * 0.12;
   walker.setAttribute("cx", wx.toFixed(1));
   // little bounce while moving
   const v = Math.min(Math.abs(target - wx), 30);
-  walker.setAttribute("cy", (84 - Math.sin(wx / 9) * v * 0.08).toFixed(1));
+  walker.setAttribute("cy", (140 - Math.abs(Math.sin(wx / 14)) * v * 0.25).toFixed(1));
   raf = Math.abs(target - wx) > 0.3 ? requestAnimationFrame(step) : 0;
 }
-function walkTo(x) { target = Math.max(0, Math.min(600, x)); if (!raf) raf = requestAnimationFrame(step); }
+function walkTo(x) { target = Math.max(156, Math.min(1044, x)); if (!raf) raf = requestAnimationFrame(step); }
 
 if (!reduced) {
-  setTimeout(() => { bridge.classList.add("walking"); walkTo(600); }, 1500);
+  setTimeout(() => { bridge.classList.add("walking"); walkTo(1044); }, 2000);
   $(".hero").addEventListener("pointermove", (e) => {
     if (!bridge.classList.contains("walking")) return;
     const r = bridge.getBoundingClientRect();
-    walkTo(((e.clientX - r.left) / r.width) * 600);
+    walkTo(((e.clientX - r.left) / r.width) * 1200);
   });
 } else {
   bridge.classList.add("walking");
-  walker.setAttribute("cx", 600);
+  walker.setAttribute("cx", 1044);
 }
 
 /* ---------- service cards: glow follows the pointer ---------- */
