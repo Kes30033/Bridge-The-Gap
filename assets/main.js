@@ -17,9 +17,11 @@ const nav = $(".nav");
 const timeline = $(".timeline");
 const steps = $$(".step");
 let ticking = false;
+let maxScroll = 1;
+function measure() { maxScroll = document.documentElement.scrollHeight - innerHeight; }
 
 function onScroll() {
-  const max = document.documentElement.scrollHeight - innerHeight;
+  const max = maxScroll;
   bar.style.setProperty("--p", max > 0 ? scrollY / max : 0);
   nav.classList.toggle("scrolled", scrollY > 8);
 
@@ -35,7 +37,9 @@ function onScroll() {
   ticking = false;
 }
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-addEventListener("resize", onScroll);
+addEventListener("resize", () => { measure(); onScroll(); });
+addEventListener("load", () => { measure(); onScroll(); });
+measure();
 onScroll();
 
 /* ---------- reveal on scroll ---------- */
@@ -79,12 +83,17 @@ const MIN = 170, MAX = 1030; // ends of the road, in bridge units
 let cx = MIN, dir = 1, spin = 0, aim = null, aimUntil = 0, running = false;
 const oneWay = matchMedia("(max-width: 720px)");
 // The part of the 1200-unit-wide bridge that is on screen (phones crop the sides).
-function visibleRange() {
+// Measured once and on resize, not every frame.
+let range = [MIN, MAX];
+function measureBridge() {
   const r = bridge.getBoundingClientRect();
   const scale = Math.max(r.width / 1200, r.height / 240) || 1;
   const half = r.width / scale / 2;
-  return [600 - half, 600 + half];
+  range = [600 - half, 600 + half];
 }
+const visibleRange = () => range;
+measureBridge();
+addEventListener("resize", measureBridge);
 function draw(dx) {
   if (dx) dir = Math.sign(dx);
   spin += dx * 14; // wheel turn per unit travelled
