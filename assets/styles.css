@@ -464,3 +464,5 @@ p { margin: 0; }
   .why-item p { font-size: 14px; }
 }
 .swipe-hint { display: none; }
+.stats dd small { display: block; margin-top: 4px; font: 500 13px/1.3 var(--sans); letter-spacing: 0; color: var(--muted); }
+@media (max-width: 720px) { .stats dd { font-size: 18px; } }
