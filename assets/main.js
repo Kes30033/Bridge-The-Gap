@@ -134,6 +134,38 @@ $$(".service").forEach((card) => {
   });
 });
 
+/* ---------- pricing: monthly vs pay once (cards flip over) ---------- */
+const billing = $(".billing");
+$$("button", billing).forEach((btn) => {
+  btn.addEventListener("click", () => setMode(btn.dataset.mode));
+  btn.addEventListener("keydown", (e) => {
+    if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+      const next = btn.dataset.mode === "plan" ? "full" : "plan";
+      setMode(next);
+      $(`[data-mode="${next}"]`, billing).focus();
+    }
+  });
+});
+function swapText(mode) {
+  $$("#pricing [data-plan]").forEach((el) => { el.textContent = el.dataset[mode]; });
+}
+function setMode(mode) {
+  if (billing.dataset.mode === mode) return;
+  const first = !billing.dataset.mode;
+  billing.dataset.mode = mode;
+  $$("button", billing).forEach((b) => {
+    const on = b.dataset.mode === mode;
+    b.setAttribute("aria-checked", on);
+    b.tabIndex = on ? 0 : -1;
+  });
+  if (first || reduced) return swapText(mode);
+  $$(".tier").forEach((card) => {
+    card.classList.remove("flip"); void card.offsetWidth; card.classList.add("flip");
+  });
+  setTimeout(() => swapText(mode), 300); // swap while the cards are edge-on
+}
+setMode("plan");
+
 /* ---------- package buttons preselect the form ---------- */
 $$("[data-pkg]").forEach((a) => a.addEventListener("click", () => {
   const radio = $(`.chips input[value="${a.dataset.pkg}"]`);
