@@ -9,6 +9,31 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 document.documentElement.classList.remove("no-js");
+
+/* ---------- always open at the top ----------
+   Browsers restore the last scroll position on reload, and with smooth
+   scrolling that looks like the page drives itself to the bottom. Start at
+   the top instead (or at a section, if the link names one), and keep
+   in-page nav clicks out of the address bar so a reload doesn't jump. */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+{
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  const html = document.documentElement;
+  html.style.scrollBehavior = "auto";
+  if (target) target.scrollIntoView(); else scrollTo(0, 0);
+  requestAnimationFrame(() => { html.style.scrollBehavior = ""; });
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.classList.contains("skip") || a.getAttribute("href").length < 2) return;
+  const id = a.getAttribute("href").slice(1);
+  const el = document.getElementById(id);
+  if (!el && id !== "top") return;
+  e.preventDefault();
+  if (el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  else scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+});
 $("#year").textContent = new Date().getFullYear();
 
 /* ---------- scroll: progress bar, nav border, timeline ---------- */
