@@ -134,34 +134,6 @@ $$(".service").forEach((card) => {
   });
 });
 
-/* ---------- pricing: plan vs pay-in-full ---------- */
-const billing = $(".billing");
-$$("button", billing).forEach((btn) => {
-  btn.addEventListener("click", () => setMode(btn.dataset.mode));
-  btn.addEventListener("keydown", (e) => {
-    if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-      const next = btn.dataset.mode === "plan" ? "full" : "plan";
-      setMode(next);
-      $(`[data-mode="${next}"]`, billing).focus();
-    }
-  });
-});
-function setMode(mode) {
-  billing.dataset.mode = mode;
-  $$("button", billing).forEach((b) => {
-    const on = b.dataset.mode === mode;
-    b.setAttribute("aria-checked", on);
-    b.tabIndex = on ? 0 : -1;
-  });
-  $$("#pricing [data-plan]").forEach((el) => {
-    const text = el.dataset[mode];
-    if (el.textContent === text) return;
-    el.textContent = text;
-    el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
-  });
-}
-setMode("plan");
-
 /* ---------- package buttons preselect the form ---------- */
 $$("[data-pkg]").forEach((a) => a.addEventListener("click", () => {
   const radio = $(`.chips input[value="${a.dataset.pkg}"]`);
