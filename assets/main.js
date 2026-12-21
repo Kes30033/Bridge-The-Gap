@@ -77,6 +77,14 @@ const wheels = $$(".wheel", car);
 const MIN = 170, MAX = 1030; // ends of the road, in bridge units
 
 let cx = MIN, dir = 1, spin = 0, aim = null, aimUntil = 0, running = false;
+const oneWay = matchMedia("(max-width: 720px)");
+// The part of the 1200-unit-wide bridge that is on screen (phones crop the sides).
+function visibleRange() {
+  const r = bridge.getBoundingClientRect();
+  const scale = Math.max(r.width / 1200, r.height / 240) || 1;
+  const half = r.width / scale / 2;
+  return [600 - half, 600 + half];
+}
 function draw(dx) {
   if (dx) dir = Math.sign(dx);
   spin += dx * 14; // wheel turn per unit travelled
@@ -90,6 +98,17 @@ function drive() {
   if (aim !== null && performance.now() < aimUntil) {
     dx = (aim - cx) * 0.08;
     if (Math.abs(dx) < 0.05) dx = 0;
+  } else if (oneWay.matches) {
+    // Phones: the car only drives forward. It leaves the right edge of the
+    // screen and comes back in from the left, so it reads as progress.
+    aim = null;
+    const [left, right] = visibleRange();
+    if (cx > right + 40) { cx = left - 40; spin = 0; }
+    else if (cx < left - 40) cx = left - 40;
+    dx = 1.6;
+    cx += dx;
+    draw(dx);
+    return requestAnimationFrame(drive);
   } else {
     aim = null;
     if (cx >= MAX) dir = -1; else if (cx <= MIN) dir = 1;

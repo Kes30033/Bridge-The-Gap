@@ -408,7 +408,6 @@ p { margin: 0; }
   .nav-links a:not(.btn) { padding: 16px 0; font-size: 20px; color: var(--text); border-bottom: 1px solid var(--line); }
   .nav-links a:not(.btn)::after { display: none; }
   .nav-links .btn { margin-top: 20px; justify-content: center; font-size: 16px; padding: 1em; }
-  .hero-title .right { text-align: left; }
   .form { grid-template-columns: 1fr; }
     .stats { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
   .stats dd { font-size: 20px; }
