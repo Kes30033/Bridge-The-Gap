@@ -226,11 +226,9 @@ p { margin: 0; }
 .billing button[aria-checked="true"] { color: var(--paper); }
 .billing-pill { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); background: var(--ink); border-radius: 999px; transition: transform .35s var(--ease); }
 .billing[data-mode="full"] .billing-pill { transform: translateX(100%); }
-/* card flip when switching between monthly and pay once */
 
-.tier.flip { animation: flip .6s var(--ease); }
-@keyframes flip { 0% { transform: perspective(1200px) rotateY(0); } 50% { transform: perspective(1200px) rotateY(90deg); } 100% { transform: perspective(1200px) rotateY(0); } }
 .tier {
+  backface-visibility: hidden; will-change: transform;
   position: relative; display: flex; flex-direction: column; padding: 30px 28px; background: #fbf8f2;
   border: 1.5px solid #d9d1c1; border-radius: var(--r); transition: transform .25s var(--ease), box-shadow .25s;
 }
@@ -418,8 +416,7 @@ p { margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tier.flip { animation: none; }
-  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   html { scroll-behavior: auto; }
   .ticker li { animation: none; }
 }

@@ -146,9 +146,10 @@ $$("button", billing).forEach((btn) => {
     }
   });
 });
-function swapText(mode) {
-  $$("#pricing [data-plan]").forEach((el) => { el.textContent = el.dataset[mode]; });
+function swapText(card, mode) {
+  $$("[data-plan]", card).forEach((el) => { el.textContent = el.dataset[mode]; });
 }
+let flipRun = 0;
 function setMode(mode) {
   if (billing.dataset.mode === mode) return;
   const first = !billing.dataset.mode;
@@ -158,11 +159,36 @@ function setMode(mode) {
     b.setAttribute("aria-checked", on);
     b.tabIndex = on ? 0 : -1;
   });
-  if (first || reduced) return swapText(mode);
-  $$(".tier").forEach((card) => {
-    card.classList.remove("flip"); void card.offsetWidth; card.classList.add("flip");
+  const fine = $("#pricing .fine");
+  const cards = $$(".tier");
+  if (first || reduced || !Element.prototype.animate) {
+    cards.forEach((c) => swapText(c, mode));
+    return swapText(fine, mode);
+  }
+  const run = ++flipRun;
+  // Each card turns edge-on (ease-in), swaps its text out of sight, then turns back (ease-out).
+  cards.forEach((card, i) => {
+    card.getAnimations().forEach((a) => a.cancel());
+    const half = { duration: 260, delay: i * 70, fill: "forwards" };
+    card.animate(
+      [{ transform: "perspective(1400px) rotateY(0deg)" }, { transform: "perspective(1400px) rotateY(90deg)" }],
+      { ...half, easing: "cubic-bezier(.55, 0, .9, .45)" }
+    ).finished.then(() => {
+      if (run !== flipRun) return;
+      swapText(card, billing.dataset.mode);
+      card.animate(
+        [{ transform: "perspective(1400px) rotateY(-90deg)" }, { transform: "perspective(1400px) rotateY(0deg)" }],
+        { duration: 340, easing: "cubic-bezier(.15, .6, .3, 1)" }
+      ).finished.then(() => card.getAnimations().forEach((a) => a.cancel())).catch(() => {});
+    }).catch(() => {});
   });
-  setTimeout(() => swapText(mode), 300); // swap while the cards are edge-on
+  fine.getAnimations().forEach((a) => a.cancel());
+  fine.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).finished.then((fade) => {
+    if (run !== flipRun) return;
+    swapText(fine, billing.dataset.mode);
+    fade.cancel();
+    fine.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+  }).catch(() => {});
 }
 setMode("plan");
 
