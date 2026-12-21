@@ -170,15 +170,17 @@ p { margin: 0; }
 
 .ticker {
   list-style: none; margin: clamp(56px, 9vh, 96px) calc(var(--pad) * -1) 0; padding: 18px 0;
-  display: flex; gap: 48px; white-space: nowrap; overflow: hidden;
+  white-space: nowrap; overflow: hidden;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   font: 600 14px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
-.ticker li { flex: none; animation: marquee 32s linear infinite; }
+/* One track holds the list twice and slides by exactly half its width, so every item moves together and the loop is seamless. */
+.ticker-track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: marquee 40s linear infinite; will-change: transform; }
+.ticker li { flex: none; padding-right: 48px; }
 .ticker li::before { content: "◆"; color: var(--hot); margin-right: 48px; font-size: 10px; vertical-align: 2px; }
-.ticker:hover li { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(calc(-100% - 48px)); } }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* sections */
 .section { max-width: var(--max); margin: 0 auto; padding: clamp(80px, 13vh, 140px) var(--pad); }
@@ -418,7 +420,7 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   html { scroll-behavior: auto; }
-  .ticker li { animation: none; }
+  .ticker-track { animation: none; }
 }
 
 /* 404 page */
