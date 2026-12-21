@@ -20,4 +20,3 @@ Preview locally: open `index.html` in a browser, or run `python3 -m http.server`
 - **Contact email:** set `CONTACT_EMAIL` at the top of `assets/main.js`. Until then the form only says "this is a preview".
 - **Domain:** bridgethegapweb.com (registered on Cloudflare). The `CNAME` file tells GitHub Pages to serve it; the canonical link, `og:url`, `robots.txt` and `sitemap.xml` all use it.
 - **Prices:** live in `index.html` (pricing section). Keep them in sync with the pricing guide and `pricing-notes.md`.
-- **Founding client offer:** remove the line under the pricing cards once three founding clients have signed.
