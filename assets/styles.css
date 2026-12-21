@@ -434,3 +434,34 @@ p { margin: 0; }
   .compare th, .compare td { padding: 12px 10px; }
   .compare th:nth-child(3), .compare td:nth-child(3) { display: none; }
 }
+
+/* ---------- phones: less scrolling before the prices ---------- */
+@media (max-width: 720px) {
+  .section { padding-top: 64px; padding-bottom: 64px; }
+  .section-head { margin-bottom: 28px; }
+  .handmade { padding-top: 0; }
+  .ticker { margin-top: 40px; }
+
+  /* services, why-direct-code cards and price cards become side-swipe rows */
+  .services, .handmade-grid, .tiers {
+    display: flex; gap: 12px; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1);
+    padding: 16px var(--pad) 12px; scroll-padding: 0 var(--pad); scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .services::-webkit-scrollbar, .handmade-grid::-webkit-scrollbar, .tiers::-webkit-scrollbar { display: none; }
+  .services > *, .handmade-grid > *, .tiers > * { flex: 0 0 84%; scroll-snap-align: start; }
+  .tier:hover { transform: none; }
+  .service-icon { margin-bottom: 16px; }
+  .swipe-hint { display: block; margin: -4px 0 0; font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .section-light .swipe-hint { color: #5c5850; }
+
+  .compare { margin-top: 40px; }
+  .data-price { flex-direction: column; align-items: flex-start; margin-top: 32px; padding: 22px; }
+
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .why-item, .why-item + .why-item { padding: 24px 12px 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .why-item .big { font-size: 48px; }
+  .why-item p { font-size: 14px; }
+}
+.swipe-hint { display: none; }
