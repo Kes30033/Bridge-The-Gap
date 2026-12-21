@@ -186,7 +186,7 @@ p { margin: 0; }
 /* sections */
 .section { max-width: var(--max); margin: 0 auto; padding: clamp(80px, 13vh, 140px) var(--pad); }
 .section-head { margin-bottom: clamp(36px, 6vh, 64px); }
-.kicker { font: 600 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--hot); margin-bottom: 18px; }
+.kicker { font: 800 15px/1 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--hot); margin-bottom: 18px; }
 .section h2 { font-size: clamp(40px, 6.5vw, 88px); }
 .sub { margin-top: 20px; color: var(--muted); max-width: 38em; font-size: 18px; }
 
@@ -295,7 +295,7 @@ p { margin: 0; }
 .step .when, .step h3 { transition: color .4s; }
 .step::before { content: ""; position: absolute; top: 2px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 2px solid var(--line); transition: border-color .3s, background .3s; }
 .step.on::before { border-color: var(--hot); background: var(--hot); }
-.when { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--hot); }
+.when { font: 800 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--hot); }
 .step h3 { font-size: 22px; margin: 10px 0 8px; letter-spacing: -.02em; }
 .step p { font-size: 15px; color: var(--muted); }
 
