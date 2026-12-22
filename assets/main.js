@@ -13,15 +13,28 @@ document.documentElement.classList.remove("no-js");
 /* ---------- always open at the top ----------
    Browsers restore the last scroll position on reload, and with smooth
    scrolling that looks like the page drives itself to the bottom. Start at
-   the top instead (or at a section, if the link names one), and keep
-   in-page nav clicks out of the address bar so a reload doesn't jump. */
+   the top instead, and keep in-page nav clicks out of the address bar so a
+   reload doesn't jump. */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 {
-  const target = location.hash && document.getElementById(location.hash.slice(1));
+  // Drop any #section left in the link (old shares, bookmarks, home-screen icons)
+  // and start at the top. Phone browsers jump to the hash and restore old
+  // positions late, so repeat the reset on load and pageshow until the
+  // visitor scrolls on their own.
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   const html = document.documentElement;
-  html.style.scrollBehavior = "auto";
-  if (target) target.scrollIntoView(); else scrollTo(0, 0);
-  requestAnimationFrame(() => { html.style.scrollBehavior = ""; });
+  let userMoved = false;
+  const mark = () => { userMoved = true; };
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, mark, { once: true, passive: true }));
+  const toTop = () => {
+    if (userMoved || scrollY === 0) return;
+    html.style.scrollBehavior = "auto";
+    scrollTo(0, 0);
+    requestAnimationFrame(() => { html.style.scrollBehavior = ""; });
+  };
+  toTop();
+  addEventListener("load", () => { toTop(); setTimeout(toTop, 150); });
+  addEventListener("pageshow", toTop);
 }
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]');
