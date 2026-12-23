@@ -2,7 +2,7 @@
 
 // Set this to the business email once it exists. Until then the form
 // validates and thanks the visitor, but nothing is sent.
-const CONTACT_EMAIL = "";
+const CONTACT_EMAIL = "kschindele@bridgethegapweb.com";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -288,7 +288,7 @@ form.addEventListener("submit", (e) => {
     const body = `${d.get("message")}\n\n${d.get("name")}\n${d.get("email")}`;
     location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     status.className = "form-status ok";
-    status.textContent = "Your email app should open with the message ready to send.";
+    status.textContent = `Your email app should open with the message ready to send. If it doesn't, email ${CONTACT_EMAIL} directly.`;
   } else {
     status.className = "form-status ok";
     status.textContent = `Thanks, ${d.get("name").split(" ")[0]}! This is a preview, so nothing was sent yet.`;
