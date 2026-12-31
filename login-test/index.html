@@ -9,11 +9,11 @@
   <title>Log in · Bridge The Gap</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css?v=a798cb69">
-  <link rel="stylesheet" href="/login-test/login-test.css?v=1">
+  <link rel="stylesheet" href="/login-test/login-test.css?v=2">
   <script src="/assets/vendor/supabase-2.121.0.js" defer></script>
-  <script src="/assets/supabase-client.js?v=1" defer></script>
-  <script src="/login-test/shared.js?v=1" defer></script>
-  <script src="/login-test/login.js?v=1" defer></script>
+  <script src="/assets/supabase-client.js?v=2" defer></script>
+  <script src="/login-test/shared.js?v=2" defer></script>
+  <script src="/login-test/login.js?v=2" defer></script>
 </head>
 <body>
   <header class="nav scrolled">
@@ -35,8 +35,16 @@
       <label class="stack">Email <input name="email" type="email" autocomplete="username" required></label>
       <label class="stack">Password <input name="password" type="password" autocomplete="current-password" required></label>
       <button class="btn" type="submit" disabled>Log in</button>
-      <p id="message" class="message" role="status"></p>
     </form>
+    <form id="code-form" class="login-form" method="post" hidden>
+      <label class="stack">Enter the 6-digit code from your authenticator app
+        <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" title="6 digits" required></label>
+      <div class="row">
+        <button class="btn" type="submit">Continue</button>
+        <button id="cancel" class="btn btn-ghost" type="button">Cancel</button>
+      </div>
+    </form>
+    <p id="message" class="message" role="status"></p>
   </main>
 </body>
 </html>

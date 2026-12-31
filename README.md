@@ -13,7 +13,7 @@ robots.txt, sitemap.xml
 assets/og-image.png link-preview image (1200x630)
 assets/supabase-client.js  Supabase address and public key (login test pages only)
 assets/vendor/      Supabase's browser library, unmodified (v2.121.0, MIT)
-login-test/         login test, linked from the menu: login, customer, and employee pages
+login-test/         login test, linked from the menu: login, customer, employee, and account pages
 supabase/migrations every database change, in order
 ```
 

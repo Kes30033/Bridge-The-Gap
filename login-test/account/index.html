@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://vejsmpjimfeyugsvruor.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>Account settings · Bridge The Gap</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=a798cb69">
+  <link rel="stylesheet" href="/login-test/login-test.css?v=2">
+  <script src="/assets/vendor/supabase-2.121.0.js" defer></script>
+  <script src="/assets/supabase-client.js?v=2" defer></script>
+  <script src="/login-test/shared.js?v=2" defer></script>
+  <script src="/login-test/account/account.js?v=2" defer></script>
+</head>
+<body>
+  <header class="nav scrolled">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 20h36M6 20V8M34 20V8M6 8q14 14 28 0M13 20v-6M20 20v-4M27 20v-6"/></svg>
+      <span>Bridge <b>The</b> Gap</span>
+    </a>
+    <div class="actions">
+      <a id="home" href="/login-test/">Back</a>
+      <button id="sign-out" class="btn btn-ghost btn-sm" type="button">Log out</button>
+    </div>
+  </header>
+  <main class="portal">
+    <p class="test-note">Test version. All clients and figures are made up.</p>
+    <noscript><p>These pages need JavaScript turned on.</p></noscript>
+    <p id="message" class="message" role="status">Loading…</p>
+    <div id="content" hidden>
+      <h1>Your account</h1>
+      <p id="who" class="test-note"></p>
+      <section class="panel">
+        <h2>Change your password</h2>
+        <form id="password-form" class="login-form" method="post">
+          <input name="username" type="email" autocomplete="username" hidden>
+          <label class="stack">Current password <input name="current" type="password" autocomplete="current-password" required></label>
+          <label class="stack">New password, at least 12 characters <input name="next" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></label>
+          <label class="stack">New password again <input name="again" type="password" autocomplete="new-password" required></label>
+          <button class="btn" type="submit">Change password</button>
+          <p id="password-message" class="message" role="status"></p>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Two-step login</h2>
+        <p id="mfa-status"></p>
+        <div class="row">
+          <button id="mfa-on" class="btn" type="button" hidden>Turn on</button>
+          <button id="mfa-off" class="btn btn-ghost" type="button" hidden>Turn off</button>
+        </div>
+        <form id="mfa-form" class="login-form" method="post" hidden>
+          <p>1. Scan this with an authenticator app, such as Google Authenticator or Microsoft Authenticator.</p>
+          <img id="qr" class="qr" alt="QR code for your authenticator app" width="200" height="200">
+          <p>Can't scan it? Type this key into the app: <code id="secret"></code></p>
+          <label class="stack">2. Enter the 6-digit code the app shows
+            <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" title="6 digits" required></label>
+          <div class="row">
+            <button class="btn" type="submit">Finish</button>
+            <button id="mfa-cancel" class="btn btn-ghost" type="button">Cancel</button>
+          </div>
+        </form>
+        <p id="mfa-message" class="message" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
