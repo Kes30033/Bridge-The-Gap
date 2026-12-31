@@ -9,11 +9,11 @@
   <title>Employee dashboard · Bridge The Gap</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css?v=a798cb69">
-  <link rel="stylesheet" href="/login-test/login-test.css?v=1">
+  <link rel="stylesheet" href="/login-test/login-test.css?v=2">
   <script src="/assets/vendor/supabase-2.121.0.js" defer></script>
-  <script src="/assets/supabase-client.js?v=1" defer></script>
-  <script src="/login-test/shared.js?v=1" defer></script>
-  <script src="/login-test/employee/employee.js?v=1" defer></script>
+  <script src="/assets/supabase-client.js?v=2" defer></script>
+  <script src="/login-test/shared.js?v=2" defer></script>
+  <script src="/login-test/employee/employee.js?v=2" defer></script>
 </head>
 <body>
   <header class="nav scrolled">
@@ -21,7 +21,10 @@
       <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 20h36M6 20V8M34 20V8M6 8q14 14 28 0M13 20v-6M20 20v-4M27 20v-6"/></svg>
       <span>Bridge <b>The</b> Gap</span>
     </a>
-    <button id="sign-out" class="btn btn-ghost btn-sm" type="button">Log out</button>
+    <div class="actions">
+      <a href="/login-test/account/">Account</a>
+      <button id="sign-out" class="btn btn-ghost btn-sm" type="button">Log out</button>
+    </div>
   </header>
   <main class="portal">
     <p class="test-note">Test version. All clients and figures are made up.</p>
@@ -29,14 +32,16 @@
     <p id="message" class="message" role="status">Loading…</p>
     <div id="content" hidden>
       <h1>Employee dashboard</h1>
-      <p id="save-message" class="message" role="status"></p>
+      <dl id="summary" class="tiles panel"></dl>
+      <p id="save-message" class="message toast" role="status"></p>
       <section class="panel">
         <h2>Clients and projects</h2>
         <div id="projects" class="scroll"></div>
       </section>
       <section class="panel">
         <h2>Edit requests</h2>
-        <div id="requests" class="scroll"></div>
+        <div id="filters" class="filters" role="group" aria-label="Show requests"></div>
+        <div id="requests"></div>
       </section>
       <section class="panel">
         <h2>Sample sales</h2>
@@ -44,6 +49,10 @@
         <h3 id="chart-title">Monthly revenue</h3>
         <div id="chart" class="chart"></div>
         <details><summary>See the numbers</summary><div id="sales-table" class="scroll"></div></details>
+      </section>
+      <section class="panel">
+        <h2>Recent activity</h2>
+        <div id="activity" class="scroll"></div>
       </section>
     </div>
   </main>

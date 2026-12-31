@@ -9,11 +9,11 @@
   <title>Your account · Bridge The Gap</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css?v=a798cb69">
-  <link rel="stylesheet" href="/login-test/login-test.css?v=1">
+  <link rel="stylesheet" href="/login-test/login-test.css?v=2">
   <script src="/assets/vendor/supabase-2.121.0.js" defer></script>
-  <script src="/assets/supabase-client.js?v=1" defer></script>
-  <script src="/login-test/shared.js?v=1" defer></script>
-  <script src="/login-test/customer/customer.js?v=1" defer></script>
+  <script src="/assets/supabase-client.js?v=2" defer></script>
+  <script src="/login-test/shared.js?v=2" defer></script>
+  <script src="/login-test/customer/customer.js?v=2" defer></script>
 </head>
 <body>
   <header class="nav scrolled">
@@ -21,7 +21,10 @@
       <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 20h36M6 20V8M34 20V8M6 8q14 14 28 0M13 20v-6M20 20v-4M27 20v-6"/></svg>
       <span>Bridge <b>The</b> Gap</span>
     </a>
-    <button id="sign-out" class="btn btn-ghost btn-sm" type="button">Log out</button>
+    <div class="actions">
+      <a href="/login-test/account/">Account</a>
+      <button id="sign-out" class="btn btn-ghost btn-sm" type="button">Log out</button>
+    </div>
   </header>
   <main class="portal">
     <p class="test-note">Test version. All clients and figures are made up.</p>
@@ -42,6 +45,7 @@
         <form id="request" method="post">
           <label class="stack">What would you like changed?
             <textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+          <p class="hint"><span id="left">2,000</span> characters left</p>
           <button class="btn" type="submit">Send request</button>
           <p id="request-message" class="message" role="status"></p>
         </form>

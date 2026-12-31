@@ -4,20 +4,61 @@
   const money = (n) => "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
   const month = (d, style) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: style });
 
+  let clear;
+  const say = (text) => {
+    $("save-message").textContent = text;
+    clearTimeout(clear);
+    clear = setTimeout(() => { $("save-message").textContent = ""; }, 5000);
+  };
+  let projects = [], requests = [], filter = "all";
+
+  const today = () => new Date().toLocaleDateString("en-CA");
+  const isLate = (p) => p.status !== "live" && p.target_date && p.target_date < today();
+
+  function showSummary() {
+    const tiles = [
+      ["New requests", requests.filter((r) => r.status === "new").length],
+      ["Requests in progress", requests.filter((r) => r.status === "in progress").length],
+      ["Projects under way", projects.filter((p) => p.status !== "live").length],
+      ["Past their target date", projects.filter(isLate).length],
+    ];
+    $("summary").replaceChildren(...tiles.map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: String(v) }))));
+  }
+
+  async function showActivity() {
+    const rows = await ask(db.from("activity_log").select("at, actor, summary, clients(name)").order("at", { ascending: false }).order("id", { ascending: false }).limit(20));
+    const time = (t) => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    $("activity").replaceChildren(table(["When", "Who", "Client", "What happened"],
+      rows.map((r) => [time(r.at), r.actor, r.clients?.name ?? "", r.summary]), "Nothing yet. Changes will show up here."));
+  }
+
+  // The change is already saved, so a failure here only means the lists are out of date.
+  async function refresh() {
+    showSummary();
+    try { await showActivity(); } catch (err) { console.error(err); }
+  }
+
+  async function save(tableName, row, column, value) {
+    const rows = await ask(db.from(tableName).update({ [column]: value }).eq("id", row.id).select("id"));
+    if (!rows.length) throw new Error("Nothing was updated");
+    row[column] = value;
+    say("Saved.");
+  }
+
   // Saves on change, and puts the old value back if the save fails.
-  function saves(input, tableName, id, column) {
+  function saves(input, tableName, row, column, after) {
     let saved = input.value;
     input.addEventListener("change", async () => {
       input.disabled = true;
       try {
-        const rows = await ask(db.from(tableName).update({ [column]: input.value || null }).eq("id", id).select("id"));
-        if (!rows.length) throw new Error("Nothing was updated");
+        await save(tableName, row, column, input.value || null);
         saved = input.value;
-        $("save-message").textContent = "Saved.";
+        after?.();
+        refresh();
       } catch (err) {
         console.error(err);
         input.value = saved;
-        $("save-message").textContent = "That change wasn't saved. Please try again.";
+        say("That change wasn't saved. Please try again.");
       } finally {
         input.disabled = false;
       }
@@ -78,23 +119,72 @@
     return [root, tip];
   }
 
+  function requestCard(r) {
+    const reply = el("textarea", { rows: 2, maxLength: 2000, value: r.reply || "", attrs: { "aria-label": `Reply to request #${r.id}` } });
+    const button = el("button", { type: "submit", className: "btn btn-sm", textContent: r.reply ? "Update reply" : "Send reply" });
+    const form = el("form", { className: "reply-form", method: "post" }, reply, button);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const text = reply.value.trim() || null;
+      if (text === r.reply) return;
+      button.disabled = true;
+      try {
+        await save("edit_requests", r, "reply", text);
+        button.textContent = text ? "Update reply" : "Send reply";
+        refresh();
+      } catch (err) {
+        console.error(err);
+        say("That reply wasn't saved. Please try again.");
+      } finally {
+        button.disabled = false;
+      }
+    });
+    return el("article", { className: "item" },
+      el("div", { className: "row between" },
+        el("p", { className: "meta", textContent: `#${r.id} · ${r.clients.name} · ${when(r.created_at)}` }),
+        saves(choice(["new", "in progress", "done"], r.status, `Status of request #${r.id} from ${r.clients.name}`), "edit_requests", r, "status", showRequests)),
+      el("p", { className: "body", textContent: r.message }), form);
+  }
+
+  function showRequests() {
+    const options = ["all", "new", "in progress", "done"];
+    $("filters").replaceChildren(...options.map((o) => {
+      const n = o === "all" ? requests.length : requests.filter((r) => r.status === o).length;
+      const b = el("button", { type: "button", textContent: `${o === "all" ? "All" : labels[o]} (${n})`, attrs: { "aria-pressed": String(o === filter) } });
+      b.addEventListener("click", () => {
+        filter = o;
+        showRequests();
+        $("filters").children[options.indexOf(o)].focus();
+      });
+      return b;
+    }));
+    const shown = requests.filter((r) => filter === "all" || r.status === filter);
+    // Reuse each card, so a half-written reply survives filtering and status changes.
+    $("requests").replaceChildren(...(shown.length ? shown.map((r) => (r.card ??= requestCard(r))) : ["No requests here."]));
+  }
+
+  function showProjects() {
+    $("projects").replaceChildren(table(["Client", "Package", "Project", "Status", "Target date"], projects.map((p) => {
+      const late = el("span", { className: "late" });
+      const mark = () => { late.textContent = isLate(p) ? "Past target date" : ""; };
+      mark();
+      return [p.clients.name, p.clients.package, p.name,
+        saves(choice(["planning", "design", "revisions", "live"], p.status, `Status of ${p.name}, ${p.clients.name}`), "projects", p, "status", mark),
+        el("div", {}, saves(el("input", { type: "date", value: p.target_date || "", attrs: { "aria-label": `Target date of ${p.name}, ${p.clients.name}` } }), "projects", p, "target_date", mark), late)];
+    }), "No projects yet."));
+  }
+
   open("employee", async () => {
-    const [projects, requests, sales] = await Promise.all([
+    let sales;
+    [projects, requests, sales] = await Promise.all([
       ask(db.from("projects").select("id, name, status, target_date, clients(name, package)").order("target_date")),
-      ask(db.from("edit_requests").select("id, message, status, created_at, clients(name)").order("created_at", { ascending: false })),
+      ask(db.from("edit_requests").select("id, message, status, created_at, reply, clients(name)").order("created_at", { ascending: false })),
       ask(db.from("sales_metrics").select("month, revenue, new_clients").order("month")),
+      showActivity(),
     ]);
-
-    $("projects").replaceChildren(table(["Client", "Package", "Project", "Status", "Target date"], projects.map((p) => [
-      p.clients.name, p.clients.package, p.name,
-      saves(choice(["planning", "design", "revisions", "live"], p.status, `Status of ${p.name}, ${p.clients.name}`), "projects", p.id, "status"),
-      saves(el("input", { type: "date", value: p.target_date || "", attrs: { "aria-label": `Target date of ${p.name}, ${p.clients.name}` } }), "projects", p.id, "target_date"),
-    ]), "No projects yet."));
-
-    $("requests").replaceChildren(table(["Sent", "Client", "Request", "Status"], requests.map((r) => [
-      when(r.created_at), r.clients.name, r.message,
-      saves(choice(["new", "in progress", "done"], r.status, `Status of request from ${r.clients.name}`), "edit_requests", r.id, "status"),
-    ]), "No requests yet."));
+    showSummary();
+    showProjects();
+    showRequests();
 
     if (!sales.length) return $("chart").replaceChildren("No sales yet.");
     const last = sales.at(-1), before = sales.at(-2);
