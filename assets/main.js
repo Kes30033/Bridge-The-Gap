@@ -225,7 +225,7 @@ function setMode(mode) {
     b.setAttribute("aria-checked", on);
     b.tabIndex = on ? 0 : -1;
   });
-  const fine = $("#pricing .fine");
+  const fine = $("#pay-terms");
   const cards = $$(".tier");
   if (first || reduced || !Element.prototype.animate) {
     cards.forEach((c) => swapText(c, mode));

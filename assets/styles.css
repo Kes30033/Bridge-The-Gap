@@ -252,7 +252,7 @@ p { margin: 0; }
 .tier-pop .per { color: var(--muted); }
 .monthly { margin-top: 6px; font-weight: 700; color: #b03a0b; }
 .tier-pop .monthly { color: var(--hot-2); }
-.tier .ticks { margin: 22px 0 24px; flex: 1; }
+.tier .ticks { margin: 22px 0 24px; flex: 1; align-content: start; }
 .tier .ticks li::before { background: currentColor; opacity: .5; }
 .tier-pop .ticks li::before { background: var(--hot); opacity: 1; }
 .year { font: 600 13px/1.4 var(--sans); color: #5c5850; padding-top: 16px; border-top: 1px dashed #d1c8b6; margin-bottom: 18px; }
