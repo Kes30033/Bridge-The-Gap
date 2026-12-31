@@ -470,3 +470,9 @@ p { margin: 0; }
 .stats dd small { display: block; margin-top: 4px; font: 500 13px/1.3 var(--sans); letter-spacing: 0; color: var(--muted); }
 @media (max-width: 720px) { .stats dd { font-size: 18px; } }
 @media (max-width: 720px) { section[id] { scroll-margin-top: 24px; } }
+/* narrow tablets: keep the menu on one line */
+@media (min-width: 721px) and (max-width: 860px) {
+  .nav { padding-inline: 20px; }
+  .nav-links { gap: 16px; }
+  .nav-links .btn, .brand span { white-space: nowrap; }
+}
