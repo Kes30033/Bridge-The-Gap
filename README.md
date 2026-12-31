@@ -1,6 +1,6 @@
 # Bridge The Gap website
 
-Hand-written HTML, CSS and JavaScript. No frameworks, no build step, no external requests.
+Hand-written HTML, CSS and JavaScript. No frameworks, no build step. The main page makes no external requests; only the login test pages talk to Supabase.
 
 ```
 index.html          the whole page
@@ -11,9 +11,17 @@ CNAME               custom domain for GitHub Pages
 robots.txt, sitemap.xml
 404.html            custom "page not found" page
 assets/og-image.png link-preview image (1200x630)
+assets/supabase-client.js  Supabase address and public key (login test pages only)
+assets/vendor/      Supabase's browser library, unmodified (v2.121.0, MIT)
+login-test/         unlinked connection check page
+supabase/migrations every database change, in order
 ```
 
 Preview locally: open `index.html` in a browser, or run `python3 -m http.server` here.
+
+## Supabase
+
+The publishable key is meant to be public. Never commit the secret key or the database password: this repo is public. Database changes go in `supabase/migrations`, named with the version Supabase records.
 
 ## Before launch
 

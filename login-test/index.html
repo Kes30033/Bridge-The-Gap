@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://vejsmpjimfeyugsvruor.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>Connection check · Bridge The Gap</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=f5ebb0ec">
+  <link rel="stylesheet" href="login-test.css">
+  <script src="/assets/vendor/supabase-2.121.0.js" defer></script>
+  <script src="/assets/supabase-client.js" defer></script>
+  <script src="check.js" defer></script>
+</head>
+<body class="notfound">
+  <main class="notfound-main">
+    <h1>Connection check</h1>
+    <p id="status" role="status">Asking Supabase for the sample row…</p>
+    <ul id="rows" class="check-rows"></ul>
+    <noscript><p>This check needs JavaScript turned on.</p></noscript>
+    <a class="btn" href="/">Back to Bridge The Gap</a>
+  </main>
+</body>
+</html>
