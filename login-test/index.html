@@ -6,21 +6,37 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://vejsmpjimfeyugsvruor.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex">
-  <title>Connection check · Bridge The Gap</title>
+  <title>Log in · Bridge The Gap</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css?v=f5ebb0ec">
-  <link rel="stylesheet" href="login-test.css">
+  <link rel="stylesheet" href="/login-test/login-test.css?v=1">
   <script src="/assets/vendor/supabase-2.121.0.js" defer></script>
-  <script src="/assets/supabase-client.js" defer></script>
-  <script src="check.js" defer></script>
+  <script src="/assets/supabase-client.js?v=1" defer></script>
+  <script src="/login-test/shared.js?v=1" defer></script>
+  <script src="/login-test/login.js?v=1" defer></script>
 </head>
-<body class="notfound">
-  <main class="notfound-main">
-    <h1>Connection check</h1>
-    <p id="status" role="status">Asking Supabase for the sample row…</p>
-    <ul id="rows" class="check-rows"></ul>
-    <noscript><p>This check needs JavaScript turned on.</p></noscript>
-    <a class="btn" href="/">Back to Bridge The Gap</a>
+<body>
+  <header class="nav scrolled">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 20h36M6 20V8M34 20V8M6 8q14 14 28 0M13 20v-6M20 20v-4M27 20v-6"/></svg>
+      <span>Bridge <b>The</b> Gap</span>
+    </a>
+  </header>
+  <main class="portal portal-narrow">
+    <p class="test-note">Test version. All clients and figures are made up.</p>
+    <noscript><p>These pages need JavaScript turned on.</p></noscript>
+    <h1>Log in</h1>
+    <form id="login" class="login-form" method="post">
+      <fieldset class="who">
+        <legend>I'm logging in as</legend>
+        <label><input type="radio" name="role" value="customer" checked><span>Customer</span></label>
+        <label><input type="radio" name="role" value="employee"><span>Employee</span></label>
+      </fieldset>
+      <label class="stack">Email <input name="email" type="email" autocomplete="username" required></label>
+      <label class="stack">Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit" disabled>Log in</button>
+      <p id="message" class="message" role="status"></p>
+    </form>
   </main>
 </body>
 </html>
