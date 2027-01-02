@@ -1,0 +1,35 @@
+/* Service pages (web design, dashboards, market research). Colors and buttons come from styles.css. */
+.page-nav { display: flex; align-items: center; gap: 24px; }
+.page-nav a:not(.btn) { color: var(--muted); font-weight: 600; font-size: 15px; text-decoration: none; }
+.page-nav a:not(.btn):hover { color: var(--text); }
+.page-nav .btn, .nav .brand span { white-space: nowrap; }
+.page { max-width: 1040px; margin: 0 auto; padding: 32px var(--pad) 40px; }
+.crumbs { font-size: 14px; color: var(--muted); }
+.page h1 { font-size: clamp(40px, 7vw, 84px); margin: 28px 0 24px; }
+.page h1 span { color: var(--hot); display: inline-block; }
+.page .lede { max-width: 38em; }
+.page .hero-cta { justify-content: flex-start; margin-top: 28px; }
+.page-section { padding-top: clamp(56px, 9vh, 88px); }
+.page-section h2 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 18px; }
+.page-section > p { color: var(--muted); max-width: 42em; }
+.page-section > p + p { margin-top: 14px; }
+.page p a, .page li a { text-underline-offset: 3px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.card { padding: 24px; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r); }
+.card h3 { font-size: 21px; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 16px; }
+.card .cost { margin-bottom: 10px; color: var(--hot-2); font-weight: 700; }
+.plain-steps { margin: 28px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 18px; max-width: 46em; }
+.plain-steps li { counter-increment: s; position: relative; padding-left: 48px; color: var(--muted); }
+.plain-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; display: grid; place-content: center; border: 1.5px solid var(--hot); border-radius: 50%; color: var(--hot); font: 800 14px/1 var(--sans); }
+.plain-steps b { color: var(--text); }
+.faq { margin-top: 28px; max-width: 46em; border-top: 1px solid var(--line); }
+.faq div { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.faq h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 8px; }
+.faq p { color: var(--muted); }
+.page-cta { margin: clamp(56px, 9vh, 88px) 0 24px; padding: clamp(24px, 4vw, 44px); background: var(--paper); color: var(--ink); border-radius: var(--r); }
+.page-cta h2 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 12px; }
+.page-cta p { max-width: 38em; margin-bottom: 22px; color: #5c5850; }
+@media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .page-nav a:not(.btn) { display: none; } }
+.page-section > .after { margin-top: 22px; }

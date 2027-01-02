@@ -21,15 +21,20 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   // and start at the top. Phone browsers jump to the hash and restore old
   // positions late, so repeat the reset on load and pageshow until the
   // visitor scrolls on their own.
+  // The exception: links from our own pages, such as /#contact on a service page,
+  // go to their section.
+  const nav = performance.getEntriesByType("navigation")[0];
+  const fromSite = nav && nav.type === "navigate" && document.referrer.startsWith(location.origin + "/");
+  const target = fromSite && location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   const html = document.documentElement;
   let userMoved = false;
   const mark = () => { userMoved = true; };
   ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, mark, { once: true, passive: true }));
   const toTop = () => {
-    if (userMoved || scrollY === 0) return;
+    if (userMoved || (!target && scrollY === 0)) return;
     html.style.scrollBehavior = "auto";
-    scrollTo(0, 0);
+    if (target) target.scrollIntoView(); else scrollTo(0, 0);
     requestAnimationFrame(() => { html.style.scrollBehavior = ""; });
   };
   toTop();
