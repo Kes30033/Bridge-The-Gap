@@ -7,6 +7,7 @@ index.html          the whole page
 assets/styles.css   all styling
 assets/main.js      interactions (scroll effects, pricing toggle, menu, form)
 web-design-boca-raton/, data-dashboards/, market-research/  service pages
+assets/services-menu.js  the Services dropdown in the top bar
 assets/pages.css    extra styling for the service pages
 assets/favicon.svg  icon
 CNAME               custom domain for GitHub Pages

@@ -482,3 +482,26 @@ p { margin: 0; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .footer-links a { text-underline-offset: 3px; }
 .footer-links a:hover { color: var(--text); }
+
+/* Services dropdown in the top bar (opened by assets/services-menu.js, or by hover with a mouse) */
+.has-menu { position: relative; display: flex; align-items: center; gap: 2px; }
+.menu-arrow { display: grid; place-content: center; width: 28px; height: 32px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.menu-arrow:hover { color: var(--text); }
+.menu-arrow svg { width: 12px; height: 8px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+.has-menu.open .menu-arrow svg { transform: rotate(180deg); }
+.submenu { display: none; }
+.has-menu.open .submenu { display: grid; }
+.has-menu .submenu a { padding: 12px 14px; border-radius: 8px; color: var(--text); font-weight: 600; font-size: 15px; line-height: 1.2; text-decoration: none; white-space: nowrap; border: 0; }
+.has-menu .submenu a::after { display: none; }
+.has-menu .submenu a:hover, .has-menu .submenu a[aria-current] { background: var(--ink-3); color: var(--hot-2); }
+.page-nav .submenu, .nav-links .submenu { position: absolute; top: 100%; left: -14px; z-index: 5; min-width: 200px; padding: 6px; background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 40px -16px #000; }
+@media (hover: hover) and (min-width: 721px) { .has-menu:hover .submenu { display: grid; } .has-menu:hover .menu-arrow svg { transform: rotate(180deg); } }
+@media (max-width: 720px) {
+  /* inside the phone menu the links unfold in place */
+  .nav-links .has-menu { flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--line); }
+  .nav-links .has-menu > a:not(.btn) { flex: 1; border-bottom: 0; }
+  .nav-links .menu-arrow { width: 56px; height: 56px; color: var(--text); }
+  .nav-links .menu-arrow svg { width: 16px; height: 10px; }
+  .nav-links .submenu { position: static; width: 100%; margin-bottom: 14px; box-shadow: none; }
+  .has-menu .submenu a:not(.btn) { padding: 14px; font-size: 17px; }
+}

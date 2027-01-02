@@ -1,7 +1,7 @@
 /* Service pages (web design, dashboards, market research). Colors and buttons come from styles.css. */
 .page-nav { display: flex; align-items: center; gap: 24px; }
-.page-nav a:not(.btn) { color: var(--muted); font-weight: 600; font-size: 15px; text-decoration: none; }
-.page-nav a:not(.btn):hover { color: var(--text); }
+.page-nav > a:not(.btn), .page-nav .has-menu > a { color: var(--muted); font-weight: 600; font-size: 15px; text-decoration: none; }
+.page-nav > a:not(.btn):hover, .page-nav .has-menu > a:hover { color: var(--text); }
 .page-nav .btn, .nav .brand span { white-space: nowrap; }
 .page { max-width: 1040px; margin: 0 auto; padding: 32px var(--pad) 40px; }
 .crumbs { font-size: 14px; color: var(--muted); }
@@ -31,5 +31,10 @@
 .page-cta h2 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 12px; }
 .page-cta p { max-width: 38em; margin-bottom: 22px; color: #5c5850; }
 @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .page-nav a:not(.btn) { display: none; } }
+/* phones: keep the Services menu; the page has its own buttons */
+@media (max-width: 560px) {
+  .page-nav > a { display: none; }
+  .page-nav .menu-arrow { width: 44px; height: 44px; }
+  .page-nav .submenu { left: auto; right: 0; }
+}
 .page-section > .after { margin-top: 22px; }

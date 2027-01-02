@@ -46,8 +46,9 @@
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/styles.css?v=d864c08d">
+  <link rel="stylesheet" href="assets/styles.css?v=0f72417a">
   <script src="assets/main.js?v=41dd9cc9" defer></script>
+  <script src="/assets/services-menu.js?v=bda081e9" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -60,7 +61,15 @@
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
     <nav id="nav-links" class="nav-links" aria-label="Main">
-      <a href="#services">Services</a>
+      <div class="has-menu">
+        <a href="#services">Services</a>
+        <button class="menu-arrow" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Show service pages"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></button>
+        <div class="submenu" id="services-menu">
+          <a href="/web-design-boca-raton/">Web design</a>
+          <a href="/data-dashboards/">Data dashboards</a>
+          <a href="/market-research/">Market research</a>
+        </div>
+      </div>
       <a href="#pricing">Pricing</a>
       <a href="#process">Process</a>
       <a href="#work">Work</a>
